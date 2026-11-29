@@ -1,5 +1,6 @@
 ---
 title: "디자인 적용과 배포·보호 설정"
+slug: "design-and-deploy"
 date: "2026-11-27"
 tags: ["사이트"]
 summary: "AstroPaper 디자인을 옮기고, GitHub 룰셋과 Cloudflare Pages·Access를 설정해 사이트를 배포했다."
