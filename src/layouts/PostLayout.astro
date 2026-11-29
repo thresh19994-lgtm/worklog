@@ -13,6 +13,7 @@ interface Props {
   tags?: string[];
   section?: { href: string; label: string };
   news?: boolean;
+  draft?: boolean;
   /** render(entry)가 돌려준 제목 목록. 본문 밖에서 만든 제목(예: 프로젝트 블록)은 extraHeadings로 넘긴다. */
   headings?: MarkdownHeading[];
   extraHeadings?: { slug: string; text: string; depth?: number }[];
@@ -27,6 +28,7 @@ const {
   tags = [],
   section,
   news = false,
+  draft = false,
   headings = [],
   extraHeadings = [],
   edit,
@@ -51,7 +53,7 @@ const showToc = toc.length >= 3;
       )
     }
     <h1 id="top" style="color:var(--accent)">{title}</h1>
-    <PostMeta date={date} ai_assist={ai_assist} tags={tags} linkTags={!news} />
+    <PostMeta date={date} ai_assist={ai_assist} tags={tags} linkTags={!news} draft={draft} />
     {
       news && (
         <p class="notice" role="note">

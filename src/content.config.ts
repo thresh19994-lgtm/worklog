@@ -2,11 +2,15 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// KST 날짜 문자열(YYYY-MM-DD)만 받는다.
-const kstDate = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'date는 KST 기준 YYYY-MM-DD 문자열이어야 합니다')
-  .pipe(z.coerce.date());
+// KST 날짜(YYYY-MM-DD). 따옴표 없이 써서 YAML이 날짜로 읽어도 받아 준다.
+const DATE_MSG = '날짜는 "2026-12-01"처럼 YYYY-MM-DD로 씁니다';
+const kstDate = z.preprocess(
+  (v) => (v instanceof Date && !Number.isNaN(v.getTime()) ? v.toISOString().slice(0, 10) : v),
+  z
+    .string({ message: DATE_MSG })
+    .regex(/^\d{4}-\d{2}-\d{2}$/, DATE_MSG)
+    .pipe(z.coerce.date()),
+);
 
 export const AI_ASSIST = ['없음', '교정', '초안', '자동 생성'] as const;
 
@@ -15,12 +19,15 @@ const common = {
   date: kstDate,
   tags: z.array(z.string()).default([]),
   summary: z.string().max(160),
-  ai_assist: z.enum(AI_ASSIST),
+  ai_assist: z.enum(AI_ASSIST, { message: 'ai_assist는 "없음", "교정", "초안", "자동 생성" 중 하나입니다' }),
   draft: z.boolean().default(false),
 };
 
 // 최상위 .md만 글로 읽는다. 이미지는 글 옆 폴더에 둔다.
-const md = (dir: string) => glob({ pattern: '*.md', base: `./src/content/${dir}` });
+// 주소(id)에는 파일 이름의 날짜를 빼고 slug만 쓴다: 2026-11-26-ggc.md → /projects/ggc/
+const idFromFile = (entry: string) => entry.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+const md = (dir: string) =>
+  glob({ pattern: '*.md', base: `./src/content/${dir}`, generateId: ({ entry }) => idFromFile(entry) });
 
 const projects = defineCollection({
   loader: md('projects'),

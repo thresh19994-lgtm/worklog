@@ -1,7 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import PostLayout from '../../../layouts/PostLayout.astro';
-import { normalizePath } from '../../../lib/edit';
+import { normalizePath, imageDirFor } from '../../../lib/edit';
 import { getPublished } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -17,6 +17,6 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<PostLayout {...post.data} headings={headings} edit={{ source: normalizePath(post.filePath), newDefault: 'study' }} section={{ href: '/archive/', label: '아카이브' }}>
+<PostLayout {...post.data} headings={headings} edit={{ source: normalizePath(post.filePath), uploadDir: imageDirFor(normalizePath(post.filePath) ?? ''), newDefault: 'study' }} section={{ href: '/archive/', label: '아카이브' }}>
   <Content />
 </PostLayout>

@@ -14,6 +14,7 @@ import {
   NEW_LABEL,
   type NewCollection,
 } from '../lib/edit';
+import { scanRepo } from '../../scripts/placeholders.mjs';
 
 export interface EditTarget {
   /** 이 페이지 내용이 들어 있는 파일 */
@@ -31,7 +32,21 @@ interface Props {
 }
 
 const { target = {} } = Astro.props;
-const projects = (await getCollection('projects')).map((p) => ({ id: p.id, title: p.data.title }));
+const projects = (await getCollection('projects')).map((p) => ({
+  id: p.id,
+  title: p.data.draft ? `${p.data.title} (초안 — 결정도 공개 안 됨)` : p.data.title,
+}));
+// 아직 채울 곳 (빌드할 때 저장소를 훑는다)
+const todo = scanRepo(process.cwd());
+const todoCount = todo.reduce((n, f) => n + f.hits.length, 0);
+// 이번 달 직접 쓴 글 수를 세기 위한 날짜 목록 (자동 생성 제외, 공개 글만)
+const ownDates: string[] = [];
+for (const c of ['projects', 'decisions', 'ai-lab', 'log', 'study'] as const) {
+  for (const e of await getCollection(c)) {
+    const d = e.data as { date: Date; ai_assist: string; draft?: boolean };
+    if (d.ai_assist !== '자동 생성' && !d.draft) ownDates.push(d.date.toISOString().slice(0, 10));
+  }
+}
 const kinds = Object.keys(NEW_LABEL) as NewCollection[];
 const newDefault = target.decisionProject ? 'decisions' : (target.newDefault ?? 'log');
 ---
@@ -56,6 +71,8 @@ const newDefault = target.decisionProject ? 'decisions' : (target.newDefault ?? 
           <a class="btn ghost" href={editUrl('src/site.ts')} target="_blank" rel="noopener">이름·역량·이메일</a>
         )}
       </div>
+
+      <p class="edit-goal" id="edit-goal" data-dates={JSON.stringify(ownDates)}></p>
 
       <form class="edit-new" id="edit-new" data-repo={REPO} data-branch={BRANCH}>
         <fieldset>
@@ -84,6 +101,22 @@ const newDefault = target.decisionProject ? 'decisions' : (target.newDefault ?? 
           <button class="btn" type="submit">GitHub에서 만들기</button>
         </fieldset>
       </form>
+
+      {
+        todoCount > 0 && (
+          <details class="edit-todo">
+            <summary>아직 채울 곳 {todoCount}건 ({todo.length}개 파일)</summary>
+            <ul>
+              {todo.map((f) => (
+                <li>
+                  <a href={editUrl(f.file)} target="_blank" rel="noopener">{f.file.replace('src/content/', '').replace('src/', '')}</a>
+                  <span class="muted"> · {f.hits.length}곳 ({f.hits.map((h) => h.line).join(', ')}행)</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )
+      }
 
       <div class="edit-group small">
         <a href={pullsUrl} target="_blank" rel="noopener">진행 중인 수정(PR)</a>
@@ -134,6 +167,15 @@ const newDefault = target.decisionProject ? 'decisions' : (target.newDefault ?? 
       const slug = field('slug')?.value.trim() || '<slug>';
       if (fileHint) fileHint.textContent = `만들 파일: src/content/${kind}/${today()}-${slug}.md`;
     };
+    // 이번 달 직접 쓴 글 (목표 2편)
+    const goal = document.getElementById('edit-goal');
+    if (goal) {
+      const month = today().slice(0, 7);
+      const n = (JSON.parse(goal.dataset.dates ?? '[]') as string[]).filter((d) => d.startsWith(month)).length;
+      goal.textContent = `이번 달 직접 쓴 글 ${n}/2편${n >= 2 ? ' ✓' : ''}`;
+      goal.classList.toggle('done', n >= 2);
+    }
+
     form?.addEventListener('input', refresh);
     refresh();
 
