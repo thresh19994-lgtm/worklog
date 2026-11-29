@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostMeta from '../components/PostMeta.astro';
-import { SITE } from '../site';
+import ContactActions from '../components/ContactActions.astro';
 
 const page = await getEntry('pages', 'about');
 if (!page) throw new Error('src/content/pages/about.md가 없습니다');
@@ -17,6 +17,6 @@ const { Content } = await render(page);
       <Content />
     </div>
     <h2>연락처</h2>
-    <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    <ContactActions />
   </article>
 </BaseLayout>

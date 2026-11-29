@@ -8,15 +8,26 @@ interface Props {
   tags?: string[];
   linkTags?: boolean;
   draft?: boolean;
+  /** 날짜 대신 보여 줄 기간 (프로젝트) */
+  period?: string;
 }
 
-const { date, ai_assist, tags = [], linkTags = true, draft = false } = Astro.props;
+const { date, ai_assist, tags = [], linkTags = true, draft = false, period } = Astro.props;
 const label = ai_assist === '없음' ? 'AI 도움 없음' : `AI ${ai_assist}`;
 ---
 
 <div class="meta">
   {draft && <span class="badge auto" title="미리보기에서만 보이는 초안입니다">초안 (비공개)</span>}
-  <time datetime={isoDate(date)}><Icon name="calendar" size={18} />{formatDate(date)}</time>
+  {
+    period ? (
+      <span class="period">{period}</span>
+    ) : (
+      <time datetime={isoDate(date)}>
+        <Icon name="calendar" size={18} />
+        {formatDate(date)}
+      </time>
+    )
+  }
   <span class:list={['badge', { auto: ai_assist === '자동 생성' }]} title="이 글을 쓸 때 AI가 한 역할">
     {label}
   </span>

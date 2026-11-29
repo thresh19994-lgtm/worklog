@@ -1,0 +1,53 @@
+---
+// 채용 담당자가 바로 누를 버튼 모음: 대표 산출물 PDF · 이력서 · 이메일(+복사).
+import Icon from './Icon.astro';
+import { SITE } from '../site';
+
+interface Props {
+  /** 함께 보여 줄 대표 산출물 (예: 대표작 기획서 PDF) */
+  primary?: { label: string; url: string };
+}
+
+const { primary } = Astro.props;
+---
+
+<div class="btn-row contact-actions">
+  {
+    primary && (
+      <a class="btn" href={primary.url}>
+        <Icon name="file" size={18} />
+        {primary.label}
+      </a>
+    )
+  }
+  {
+    SITE.resume && (
+      <a class:list={['btn', { ghost: !!primary }]} href={SITE.resume}>
+        <Icon name="file" size={18} />
+        이력서 PDF
+      </a>
+    )
+  }
+  <a class="btn ghost" href={`mailto:${SITE.email}`}>
+    <Icon name="mail" size={18} />
+    {SITE.email}
+  </a>
+  <button class="btn ghost copy-email" type="button" data-email={SITE.email} hidden>주소 복사</button>
+</div>
+
+<script>
+  // 메일 앱이 없는 환경(웹메일, 메신저 인앱 브라우저)을 위해 주소 복사 버튼을 보여 준다.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.copy-email')) {
+    if (!navigator.clipboard) continue;
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.email ?? '');
+        btn.textContent = '복사했습니다';
+      } catch {
+        btn.textContent = '복사 실패 — 주소를 길게 눌러 복사하세요';
+      }
+      setTimeout(() => (btn.textContent = '주소 복사'), 2000);
+    });
+  }
+</script>

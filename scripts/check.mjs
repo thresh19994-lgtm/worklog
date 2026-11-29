@@ -176,6 +176,15 @@ function checkPublicFiles() {
   }
 }
 
+function checkSiteLinks() {
+  const file = path.join(ROOT, 'src', 'site.ts');
+  const text = readFileSync(file, 'utf8');
+  for (const m of text.matchAll(/(resume|github):\s*'(\/[^']+)'/g)) {
+    if (!existsSync(path.join(PUBLIC, decodeURI(m[2]))))
+      fail(file, '깨진 링크', `${m[1]}: ${m[2]} 파일이 없습니다. "PDF·파일 올리기"로 public${m[2]}에 올리세요`, lineOf(text, m.index));
+  }
+}
+
 function checkPlaceholders() {
   for (const { file, hits } of scanRepo(ROOT)) {
     for (const h of hits) {
@@ -233,6 +242,7 @@ function run(label, cmd) {
 console.log('▶ 콘텐츠 검사: 파일명·slug·이미지·링크·원시 HTML·비밀값·로컬 경로·신문 금지어·자리표시');
 const count = checkContent();
 checkPublicFiles();
+checkSiteLinks();
 checkPlaceholders();
 
 for (const w of warnings) annotate('warning', w);

@@ -847,3 +847,98 @@ section + section,
 .edit-todo a {
   color: var(--accent);
 }
+
+/* ===== 방문자 편의 (리뷰 반영) ===== */
+.period {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.hero .contact-actions {
+  margin-top: 1.25rem;
+}
+.feature-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+.feature-title a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.feature-title a:hover {
+  text-decoration: underline dashed;
+  text-underline-offset: 4px;
+}
+.feature-card {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+}
+.feature-card .feature-img {
+  margin: 0;
+}
+@media (min-width: 720px) {
+  .feature-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+  .feature-card .facts {
+    grid-template-columns: max-content 1fr;
+  }
+}
+.page-end {
+  margin-top: 2.5rem;
+}
+@media (max-width: 639px) {
+  .icon-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  #menu-btn {
+    padding: 0.6rem;
+  }
+}
+
+/* 인쇄·PDF 저장: 내용만, 밝은 색으로 */
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    --background: #ffffff;
+    --foreground: #111111;
+    --accent: #004f80;
+    --muted-foreground: #444444;
+    --border: #cccccc;
+    color-scheme: light;
+  }
+  body {
+    font-size: 11pt;
+  }
+  .site-header,
+  .site-footer,
+  .toc,
+  .to-top,
+  .back,
+  .copy-email,
+  .page-end,
+  #skip-to-content {
+    display: none !important;
+  }
+  main {
+    padding: 0;
+  }
+  .prose a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    color: var(--muted-foreground);
+  }
+  .timeline > li,
+  .facts,
+  .key-decisions li,
+  .post-list > li,
+  img {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
