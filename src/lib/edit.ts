@@ -42,9 +42,15 @@ export const NEW_LABEL: Record<NewCollection, string> = {
 /**
  * 새 글 템플릿. {{date}}, {{title}}, {{slug}}, {{project}}는 버튼을 누를 때 채운다.
  * ai_assist는 기본 "없음" — AI 도움을 받았다면 직접 바꾼다.
+ * 모든 양식은 그대로 저장해도 검사를 통과한다(남은 기본 문구는 "아직 채울 곳"으로 표시된다).
  */
+const TIPS = `# 문장 안에 큰따옴표가 필요하면 ‘ ’를 쓴다. 날짜는 "YYYY-MM-DD".`;
+const IMAGE_TIP = `<!-- 이미지: 편집 도구의 "이미지 올리기"로 이 글 이름의 폴더에 올린 뒤 아래처럼 쓴다.
+![이미지 설명](./{{date}}-{{slug}}/shot-1.png) -->`;
+
 export const TEMPLATES: Record<NewCollection, string> = {
   'ai-lab': `---
+${TIPS}
 title: "{{title}}"
 date: "{{date}}"
 tags: ["AI 활용"]
@@ -64,8 +70,11 @@ draft: false
 ## 전후 비교
 
 ## 배운 점
+
+${IMAGE_TIP}
 `,
   log: `---
+${TIPS}
 title: "{{title}}"
 date: "{{date}}"
 tags: []
@@ -74,8 +83,16 @@ ai_assist: "없음" # 없음 | 교정 | 초안 | 자동 생성
 draft: false
 ---
 
+## 한 일
+
+## 막힌 점
+
+## 다음에 할 것
+
+${IMAGE_TIP}
 `,
   study: `---
+${TIPS}
 title: "{{title}}"
 date: "{{date}}"
 tags: ["스터디"]
@@ -91,6 +108,7 @@ draft: false
 ## 운영하며 바꾼 점
 `,
   projects: `---
+${TIPS}
 title: "{{title}}"
 date: "{{date}}"
 tags: []
@@ -106,11 +124,15 @@ key_decisions:
   - "핵심 결정 1"
   - "핵심 결정 2"
   - "핵심 결정 3"
+# 결과물 링크. PDF는 "PDF·파일 올리기"로 public/files에 올린 뒤 아래 주석을 풀고 이름을 맞춘다.
 outputs:
-  - label: "기획서 PDF"
-    url: "/files/파일명.pdf"
-# 대표 이미지: 이 글과 같은 이름의 폴더({{date}}-{{slug}}/)에 cover.png를 올려야 빌드된다.
-cover: "./{{date}}-{{slug}}/cover.png"
+  - label: "기획 결정 로그"
+    url: "#decision-log"
+#  - label: "기획서 PDF"
+#    url: "/files/my-design-doc.pdf"
+# 대표 이미지: 지금은 임시 이미지. "이미지 올리기"로 {{date}}-{{slug}}/ 폴더에 cover.png(또는 .jpg)를 올린 뒤
+# 아래 줄을 "./{{date}}-{{slug}}/cover.png"로 바꾼다 (확장자도 맞춘다).
+cover: "../../assets/cover-placeholder.png"
 cover_alt: "대표 이미지 설명"
 retrospective: "회고"
 ---
@@ -118,8 +140,13 @@ retrospective: "회고"
 ## 프로젝트 소개
 
 ## 내가 맡은 부분
+
+## 스크린샷
+
+${IMAGE_TIP}
 `,
   decisions: `---
+${TIPS}
 title: "{{title}}"
 date: "{{date}}"
 tags: []

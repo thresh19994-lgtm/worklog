@@ -39,6 +39,7 @@ const source = normalizePath(project.filePath);
   date={data.date}
   ai_assist={data.ai_assist}
   tags={data.tags}
+  draft={data.draft}
   section={{ href: '/projects/', label: '프로젝트' }}
   edit={{ source, uploadDir: source && imageDirFor(source), decisionProject: project.id }}
   extraHeadings={[

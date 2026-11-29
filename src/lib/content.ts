@@ -3,12 +3,19 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type PostCollection = 'projects' | 'decisions' | 'ai-lab' | 'log' | 'study';
 export type NewsCollection = 'news-game' | 'news-ai';
 
-/** 운영 빌드에서는 draft 글을 뺀 목록을 날짜 내림차순으로 돌려준다. */
+/**
+ * draft 글을 보여 줄지. 로컬 개발 서버와 Cloudflare 미리보기(main이 아닌 브랜치, Access로 잠김)에서는 보이고,
+ * 운영(main) 빌드에서는 숨긴다.
+ */
+const branch = process.env.CF_PAGES_BRANCH;
+export const SHOW_DRAFTS = !import.meta.env.PROD || (!!branch && branch !== 'main');
+
+/** draft를 (운영에서는) 뺀 목록을 날짜 내림차순으로 돌려준다. */
 export async function getPublished<C extends PostCollection | NewsCollection>(
   collection: C,
 ): Promise<CollectionEntry<C>[]> {
   const entries = (await getCollection(collection, (e: CollectionEntry<C>) =>
-    import.meta.env.PROD ? !(e.data as { draft: boolean }).draft : true,
+    SHOW_DRAFTS ? true : !(e.data as { draft: boolean }).draft,
   )) as CollectionEntry<C>[];
   return entries.sort(
     (a, b) =>
