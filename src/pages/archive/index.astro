@@ -27,7 +27,7 @@ const news = [
   .map((item) => ({ ...item, badge: 'AI 자동 생성', auto: true }));
 ---
 
-<BaseLayout title="아카이브" description="작업 일지, 스터디 기록, 게임사·시장 분석, 주간 신문 아카이브">
+<BaseLayout edit={{ newDefault: 'log' }} title="아카이브" description="작업 일지, 스터디 기록, 게임사·시장 분석, 주간 신문 아카이브">
   <h1>아카이브</h1>
   <p class="lead">작업 일지, 스터디, 분석 글, 자동 생성 주간 신문을 모아 둔 곳입니다.</p>
 

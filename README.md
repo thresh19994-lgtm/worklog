@@ -14,6 +14,28 @@
 - 자동 생성 신문은 `/archive` 안에만 둔다. 홈·RSS·sitemap·태그 목록에서 빠지고 `noindex`가 붙는다.
 - 작업 규칙은 [CLAUDE.md](CLAUDE.md)에 있다.
 
+## 버튼으로 편집하기 (주인 전용)
+
+사이트 오른쪽 아래의 **✎ 편집** 버튼으로 GitHub 편집 화면을 바로 연다. 방문자에게는 보이지 않는다.
+
+- **켜기:** 이 브라우저에서 한 번 `https://worklog-4ce.pages.dev/?edit=on` 으로 접속한다(브라우저마다 따로 켠다).
+- **끄기:** 편집 패널의 "편집 모드 끄기" 또는 `?edit=off`.
+
+| 버튼 | 하는 일 |
+|---|---|
+| 이 페이지 편집 | 지금 보는 글의 .md 파일을 GitHub 웹 편집기로 연다 (홈에서는 이름·역량·이메일 `src/site.ts`) |
+| 이미지 올리기 | 프로젝트 페이지에서, 그 글 옆 이미지 폴더에 파일을 올린다 |
+| PDF·파일 올리기 | `public/files/`에 기획서·이력서 PDF를 올린다 (메타데이터 지운 사본만) |
+| 새 글 쓰기 | 종류·제목·slug를 넣으면 오늘 날짜(KST) 파일 이름과 양식이 채워진 새 파일 화면을 연다. 프로젝트 페이지에서는 "기획 결정"과 그 프로젝트가 미리 골라져 있다 |
+| 진행 중인 수정(PR) / 검사 결과 | 올린 수정과 검사 상태를 본다 |
+
+**저장 흐름:** GitHub 화면에서 *Commit changes* → main이 보호되어 있어 "새 브랜치를 만들고 PR 열기"가 선택된다 → PR에서 `npm run check`가 통과하면 *Squash and merge* → 1~2분 뒤 사이트에 반영.
+검사가 실패하면 PR의 Details에서 이유(금지어, 파일 이름, 빠진 항목 등)를 보고 같은 브랜치에서 고친다.
+
+- 버튼은 GitHub 화면을 열 뿐이고, 실제 수정 권한은 GitHub 로그인으로 확인된다.
+- 새 프로젝트는 `draft: true`로 시작한다. 대표 이미지(`cover.png`)를 같은 이름 폴더에 올리고 `false`로 바꾼다.
+- 저장소 주소와 양식은 `src/lib/edit.ts`에 있다.
+
 ## 명령
 
 | 명령 | 하는 일 |
@@ -39,7 +61,8 @@ src/
     news-game/, news-ai/   자동 생성 주간 신문 (.md만, ai_assist "자동 생성" 고정)
     pages/about.md         소개 페이지 본문
   pages/                   라우트
-  layouts/, components/    BaseLayout(헤더·테마 전환·모바일 메뉴), PostLayout(목차), PostMeta, PostList, DecisionItem, Icon
+  layouts/, components/    BaseLayout(헤더·테마 전환·모바일 메뉴), PostLayout(목차), PostMeta, PostList, DecisionItem, Icon, EditBar(주인 전용 편집 도구)
+  lib/edit.ts              편집 버튼이 여는 GitHub 주소와 새 글 양식
   styles/global.css        디자인 토큰과 전체 스타일 (AstroPaper 기반, THIRD_PARTY_LICENSES.md)
   lib/                     getPublished(draft 제외·날짜 정렬), entryUrl, 태그 수집
   plugins/                 rehype: 외부 링크에 rel="nofollow noopener noreferrer"

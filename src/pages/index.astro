@@ -13,7 +13,7 @@ const inProgress = projects.filter((p) => p.data.status === '진행 중' && p.id
 const featuredPdf = featured?.data.outputs.find((o) => o.url.toLowerCase().endsWith('.pdf'));
 ---
 
-<BaseLayout>
+<BaseLayout edit={{ source: 'src/site.ts', newDefault: 'projects' }}>
   <section class="hero" data-pagefind-body>
     <p class="role">{SITE.role}</p>
     <h1>{SITE.name}</h1>

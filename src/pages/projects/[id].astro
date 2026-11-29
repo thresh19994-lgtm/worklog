@@ -5,6 +5,7 @@ import PostLayout from '../../layouts/PostLayout.astro';
 import DecisionItem from '../../components/DecisionItem.astro';
 import Icon from '../../components/Icon.astro';
 import { getPublished } from '../../lib/content';
+import { normalizePath, imageDirFor } from '../../lib/edit';
 
 export async function getStaticPaths() {
   const projects = await getPublished('projects');
@@ -29,6 +30,7 @@ interface Props {
 const { project, decisions } = Astro.props;
 const { data } = project;
 const { Content, headings } = await render(project);
+const source = normalizePath(project.filePath);
 ---
 
 <PostLayout
@@ -38,6 +40,7 @@ const { Content, headings } = await render(project);
   ai_assist={data.ai_assist}
   tags={data.tags}
   section={{ href: '/projects/', label: '프로젝트' }}
+  edit={{ source, uploadDir: source && imageDirFor(source), decisionProject: project.id }}
   extraHeadings={[
     { slug: 'overview', text: '한눈에 보기' },
     { slug: 'key-decisions', text: '핵심 기획 결정' },
