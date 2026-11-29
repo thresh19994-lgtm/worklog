@@ -1,5 +1,5 @@
 ---
-import type { MarkdownHeading } from 'astro';
+import type { MarkdownHeading, ImageMetadata } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import PostMeta from '../components/PostMeta.astro';
 import Icon from '../components/Icon.astro';
@@ -14,6 +14,8 @@ interface Props {
   section?: { href: string; label: string };
   news?: boolean;
   draft?: boolean;
+  period?: string;
+  image?: ImageMetadata;
   /** render(entry)가 돌려준 제목 목록. 본문 밖에서 만든 제목(예: 프로젝트 블록)은 extraHeadings로 넘긴다. */
   headings?: MarkdownHeading[];
   extraHeadings?: { slug: string; text: string; depth?: number }[];
@@ -29,6 +31,8 @@ const {
   section,
   news = false,
   draft = false,
+  period,
+  image,
   headings = [],
   extraHeadings = [],
   edit,
@@ -42,7 +46,7 @@ const toc = [
 const showToc = toc.length >= 3;
 ---
 
-<BaseLayout title={title} description={summary} noindex={news} edit={edit}>
+<BaseLayout title={title} description={summary} noindex={news} edit={edit} image={image} type="article">
   <article data-pagefind-body={news ? undefined : ''}>
     {
       section && (
@@ -53,7 +57,7 @@ const showToc = toc.length >= 3;
       )
     }
     <h1 id="top" style="color:var(--accent)">{title}</h1>
-    <PostMeta date={date} ai_assist={ai_assist} tags={tags} linkTags={!news} draft={draft} />
+    <PostMeta date={date} ai_assist={ai_assist} tags={tags} linkTags={!news} draft={draft} period={period} />
     {
       news && (
         <p class="notice" role="note">
@@ -63,7 +67,7 @@ const showToc = toc.length >= 3;
     }
     {
       showToc && (
-        <details class="toc" open>
+        <details class="toc" id="toc" open>
           <summary>목차</summary>
           <ol>
             {toc.map((h) => (
@@ -75,9 +79,16 @@ const showToc = toc.length >= 3;
         </details>
       )
     }
+    <script is:inline>
+      (function () {
+        var toc = document.getElementById('toc');
+        if (toc && window.matchMedia('(max-width: 639px)').matches) toc.open = false;
+      })();
+    </script>
     <div class="prose">
       <slot />
     </div>
+    <slot name="after" />
     <a class="to-top" href="#top">
       <Icon name="arrow-up" size={18} />
       맨 위로

@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import Icon from '../components/Icon.astro';
+import ContactActions from '../components/ContactActions.astro';
 import { SITE } from '../site';
 import { getPublished } from '../lib/content';
 
@@ -11,6 +12,7 @@ const projects = await getPublished('projects');
 const featured = projects.find((p) => p.data.featured);
 const inProgress = projects.filter((p) => p.data.status === '진행 중' && p.id !== featured?.id);
 const featuredPdf = featured?.data.outputs.find((o) => o.url.toLowerCase().endsWith('.pdf'));
+const primary = featured && featuredPdf ? { label: `대표작 ${featured.data.title} ${featuredPdf.label}`, url: featuredPdf.url } : undefined;
 ---
 
 <BaseLayout edit={{ source: 'src/site.ts', newDefault: 'projects' }}>
@@ -20,8 +22,8 @@ const featuredPdf = featured?.data.outputs.find((o) => o.url.toLowerCase().endsW
     <ul class="strengths">
       {SITE.strengths.map((s) => <li>{s}</li>)}
     </ul>
+    <ContactActions primary={primary} />
     <div class="socials">
-      <a href={`mailto:${SITE.email}`}><Icon name="mail" />{SITE.email}</a>
       {
         SITE.github && (
           <a href={SITE.github}>
@@ -37,11 +39,8 @@ const featuredPdf = featured?.data.outputs.find((o) => o.url.toLowerCase().endsW
     featured && (
       <section aria-labelledby="featured-title">
         <h2 class="section-title" id="featured-title">대표작</h2>
-        <ul class="post-list">
-          <li>
-            <a class="title" href={`/projects/${featured.id}/`}>
-              <h3 style="font:inherit;margin:0">{featured.data.title}</h3>
-            </a>
+        <div class="feature-card">
+          <a href={`/projects/${featured.id}/`} class="feature-media" aria-hidden="true" tabindex="-1">
             <Image
               class="feature-img"
               src={featured.data.cover}
@@ -51,6 +50,11 @@ const featuredPdf = featured?.data.outputs.find((o) => o.url.toLowerCase().endsW
               loading="eager"
               fetchpriority="high"
             />
+          </a>
+          <div class="feature-body">
+            <h3 class="feature-title">
+              <a href={`/projects/${featured.id}/`}>{featured.data.title}</a>
+            </h3>
             <dl class="facts">
               <dt>내 역할</dt>
               <dd>{featured.data.role}</dd>
@@ -69,8 +73,8 @@ const featuredPdf = featured?.data.outputs.find((o) => o.url.toLowerCase().endsW
                 프로젝트 자세히 보기
               </a>
             </div>
-          </li>
-        </ul>
+          </div>
+        </div>
       </section>
     )
   }
@@ -84,7 +88,8 @@ const featuredPdf = featured?.data.outputs.find((o) => o.url.toLowerCase().endsW
             href: `/projects/${p.id}/`,
             title: p.data.title,
             date: p.data.date,
-            summary: `${p.data.role} · ${p.data.period} — ${p.data.summary}`,
+            meta: `${p.data.status} · ${p.data.period}`,
+            summary: `${p.data.role} — ${p.data.summary}`,
           }))}
         />
       </section>
@@ -93,8 +98,7 @@ const featuredPdf = featured?.data.outputs.find((o) => o.url.toLowerCase().endsW
 
   <section aria-labelledby="contact-title">
     <h2 class="section-title" id="contact-title">연락처</h2>
-    <p>
-      채용·협업 문의는 이메일로 부탁드립니다. <a href={`mailto:${SITE.email}`} style="color:var(--accent)">{SITE.email}</a>
-    </p>
+    <p>채용·협업 문의는 이메일로 부탁드립니다.</p>
+    <ContactActions />
   </section>
 </BaseLayout>

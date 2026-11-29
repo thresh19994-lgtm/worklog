@@ -10,6 +10,8 @@ interface Item {
   summary?: string;
   badge?: string;
   auto?: boolean;
+  /** 날짜 대신 보여 줄 정보 (예: 프로젝트 기간) */
+  meta?: string;
 }
 
 interface Props {
@@ -32,10 +34,14 @@ const { items, empty = '아직 글이 없습니다.', heading: Heading = 'h3' } 
             <Heading style="font:inherit;margin:0">{item.title}</Heading>
           </a>
           <div class="meta">
-            <time datetime={isoDate(item.date)}>
-              <Icon name="calendar" size={18} />
-              {formatDate(item.date)}
-            </time>
+            {item.meta ? (
+              <span class="period">{item.meta}</span>
+            ) : (
+              <time datetime={isoDate(item.date)}>
+                <Icon name="calendar" size={18} />
+                {formatDate(item.date)}
+              </time>
+            )}
             {item.badge && <span class:list={['badge', { auto: item.auto }]}>{item.badge}</span>}
           </div>
           {item.summary && <p>{item.summary}</p>}

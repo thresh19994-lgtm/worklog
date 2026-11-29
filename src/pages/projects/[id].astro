@@ -4,6 +4,8 @@ import { render, type CollectionEntry } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
 import DecisionItem from '../../components/DecisionItem.astro';
 import Icon from '../../components/Icon.astro';
+import ContactActions from '../../components/ContactActions.astro';
+import PostList from '../../components/PostList.astro';
 import { getPublished } from '../../lib/content';
 import { normalizePath, imageDirFor } from '../../lib/edit';
 
@@ -18,6 +20,12 @@ export async function getStaticPaths() {
       decisions: decisions
         .filter((d) => d.data.project.id === project.id)
         .sort((a, b) => a.data.date.getTime() - b.data.date.getTime()),
+      // 페이지 끝 "다른 프로젝트": 대표작 → 진행 중 순으로 최대 2개
+      others: projects
+        .filter((p) => p.id !== project.id)
+        .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+        .slice(0, 2)
+        .map((p) => ({ id: p.id, title: p.data.title, date: p.data.date, status: p.data.status, period: p.data.period, summary: p.data.summary })),
     },
   }));
 }
@@ -25,9 +33,10 @@ export async function getStaticPaths() {
 interface Props {
   project: CollectionEntry<'projects'>;
   decisions: CollectionEntry<'decisions'>[];
+  others: { id: string; title: string; date: Date; status: string; period: string; summary: string }[];
 }
 
-const { project, decisions } = Astro.props;
+const { project, decisions, others } = Astro.props;
 const { data } = project;
 const { Content, headings } = await render(project);
 const source = normalizePath(project.filePath);
@@ -40,6 +49,8 @@ const source = normalizePath(project.filePath);
   ai_assist={data.ai_assist}
   tags={data.tags}
   draft={data.draft}
+  period={`${data.status} · ${data.period}`}
+  image={data.cover}
   section={{ href: '/projects/', label: '프로젝트' }}
   edit={{ source, uploadDir: source && imageDirFor(source), decisionProject: project.id }}
   extraHeadings={[
@@ -107,4 +118,20 @@ const source = normalizePath(project.filePath);
       </ol>
     )
   }
+  <div slot="after" class="page-end">
+    {
+      others.length > 0 && (
+        <section aria-labelledby="others-title">
+          <h2 class="section-title" id="others-title">다른 프로젝트</h2>
+          <PostList
+            items={others.map((o) => ({ href: `/projects/${o.id}/`, title: o.title, date: o.date, meta: `${o.status} · ${o.period}`, summary: o.summary }))}
+          />
+        </section>
+      )
+    }
+    <section aria-labelledby="contact-end">
+      <h2 class="section-title" id="contact-end">연락하기</h2>
+      <ContactActions />
+    </section>
+  </div>
 </PostLayout>

@@ -16,8 +16,9 @@ projects.sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || ord
       href: `/projects/${p.id}/`,
       title: p.data.title,
       date: p.data.date,
-      summary: `${p.data.role} · ${p.data.period} — ${p.data.summary}`,
-      badge: p.data.featured ? '대표작' : p.data.status,
+      meta: `${p.data.status} · ${p.data.period}`,
+      summary: `${p.data.role} — ${p.data.summary}`,
+      badge: p.data.featured ? '대표작' : undefined,
     }))}
   />
 </BaseLayout>
