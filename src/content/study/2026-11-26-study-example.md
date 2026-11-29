@@ -1,5 +1,6 @@
 ---
 title: "[예시] 스터디 기록"
+slug: "study-example"
 date: "2026-11-26"
 tags: ["스터디"]
 summary: "스터디 기록 형식 예시"

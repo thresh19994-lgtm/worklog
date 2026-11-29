@@ -783,39 +783,14 @@ section + section,
 .edit-group.small a:hover {
   color: var(--accent);
 }
-.edit-new fieldset {
-  margin: 0;
+.edit-new {
   padding: 0.75rem;
   border: 1px solid var(--border);
   border-radius: 0.375rem;
 }
-.edit-new legend {
-  padding: 0 0.25rem;
+.edit-label {
+  margin: 0 0 0.5rem;
   font-weight: 700;
-}
-.edit-new label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.85rem;
-  color: var(--muted-foreground);
-}
-.edit-new label[hidden] {
-  display: none;
-}
-.edit-new input,
-.edit-new select {
-  display: block;
-  width: 100%;
-  margin-top: 0.15rem;
-  padding: 0.4rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 0.25rem;
-  background: var(--background);
-  color: var(--foreground);
-  font: inherit;
-}
-.edit-new input:invalid:not(:placeholder-shown) {
-  border-color: #d33;
 }
 @media print {
   .edit-bar {

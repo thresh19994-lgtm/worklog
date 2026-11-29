@@ -44,7 +44,7 @@ function walk(dir) {
 
 /** 저장소 기준 경로로 자리표시가 남은 파일 목록. 자동 생성 신문은 뺀다. */
 export function scanRepo(root) {
-  const targets = [path.join(root, 'src', 'site.ts')];
+  const targets = [path.join(root, 'src', 'data', 'site.json')];
   const content = path.join(root, 'src', 'content');
   if (existsSync(content)) {
     for (const f of walk(content)) {

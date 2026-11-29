@@ -15,7 +15,7 @@ const featuredPdf = featured?.data.outputs.find((o) => o.url.toLowerCase().endsW
 const primary = featured && featuredPdf ? { label: `대표작 ${featured.data.title} ${featuredPdf.label}`, url: featuredPdf.url } : undefined;
 ---
 
-<BaseLayout edit={{ source: 'src/site.ts', newDefault: 'projects' }}>
+<BaseLayout edit={{ source: 'src/data/site.json', newDefault: 'projects' }}>
   <section class="hero" data-pagefind-body>
     <p class="role">{SITE.role}</p>
     <h1>{SITE.name}</h1>

@@ -14,33 +14,44 @@
 - 자동 생성 신문은 `/archive` 안에만 둔다. 홈·RSS·sitemap·태그 목록에서 빠지고 `noindex`가 붙는다.
 - 작업 규칙은 [CLAUDE.md](CLAUDE.md)에 있다.
 
-## 버튼으로 편집하기 (주인 전용)
+## 사이트 안에서 편집하기 (주인 전용)
 
-사이트 오른쪽 아래의 **✎ 편집** 버튼으로 GitHub 편집 화면을 바로 연다. 방문자에게는 보이지 않는다.
+사이트 오른쪽 아래 **✎ 편집** 버튼 → 사이트 편집 화면(`/admin`, Decap CMS)에서 입력 칸으로 고친다. 코드나 파일을 직접 만질 필요가 없다. 방문자에게는 버튼이 보이지 않는다.
 
-- **켜기:** 이 브라우저에서 한 번 `https://worklog-4ce.pages.dev/?edit=on` 으로 접속한다(브라우저마다 따로 켠다).
-- **끄기:** 편집 패널의 "편집 모드 끄기" 또는 `?edit=off`.
+- **켜기:** 이 브라우저에서 한 번 `https://worklog-4ce.pages.dev/?edit=on` 으로 접속한다(브라우저마다 따로). **끄기:** 패널의 "편집 모드 끄기" 또는 `?edit=off`.
+- **로그인:** 편집 화면에서 *GitHub로 로그인*. 저장소에 쓸 권한이 있는 계정만 저장할 수 있다.
 
 | 버튼 | 하는 일 |
 |---|---|
-| 이 페이지 편집 | 지금 보는 글의 .md 파일을 GitHub 웹 편집기로 연다 (홈에서는 이름·역량·이메일 `src/site.ts`) |
-| 이미지 올리기 | 프로젝트 페이지에서, 그 글 옆 이미지 폴더에 파일을 올린다 |
-| PDF·파일 올리기 | `public/files/`에 기획서·이력서 PDF를 올린다 (메타데이터 지운 사본만) |
-| 새 글 쓰기 | 종류·제목·slug를 넣으면 오늘 날짜(KST) 파일 이름과 양식이 채워진 새 파일 화면을 연다. 프로젝트 페이지에서는 "기획 결정"과 그 프로젝트가 미리 골라져 있다 |
-| 진행 중인 수정(PR) / 검사 결과 | 올린 수정과 검사 상태를 본다 |
+| 이 페이지 편집 | 지금 보는 글(프로젝트·기획 결정·AI 활용·일지·스터디·소개)을 입력 칸으로 연다 |
+| 이름·역량·이메일·이력서 | 사이트 설정(`src/data/site.json`). 이력서 PDF도 여기서 올린다 |
+| PDF·이미지 올리기 | 파일 모음. PDF는 `public/files/`에 들어간다. 프로젝트의 "결과물 링크" 칸에서도 바로 올릴 수 있다 |
+| 저장한 수정 · 게시 | 저장해 둔 수정 목록(작성 중 → 검토 중 → 게시 준비) |
+| 새 글 쓰기 | 종류별 빈 양식. 프로젝트 페이지에서는 "기획 결정"에 그 프로젝트가 미리 채워진다 |
 
-**저장 흐름:** GitHub 화면에서 *Commit changes* → main이 보호되어 있어 "새 브랜치를 만들고 PR 열기"가 선택된다 → `npm run check`가 통과하면 PR 화면에서 **Squash and merge** → 1~2분 뒤 사이트에 반영. (저장소 설정에서 auto-merge를 켜 두면 *Enable auto-merge* 한 번으로 통과 즉시 머지된다.)
+**저장 흐름:** *저장* → GitHub에 `cms/...` 브랜치와 PR이 만들어진다(main 보호 규칙 그대로) → `npm run check`가 통과하면 상태를 *게시 준비*로 옮기고 *게시* → 1~2분 뒤 사이트에 반영.
 
-- **미리보기:** PR에 Cloudflare가 남기는 미리보기 주소(본인만 열림)에서는 `draft: true` 글도 "초안 (비공개)" 배지와 함께 보인다.
-- **검사가 실패하면:** PR의 검사 요약(Summary)에 한국어로 고칠 곳이 표로 나오고, *Files changed* 탭의 해당 줄에도 표시된다. 같은 PR 브랜치에서 파일을 다시 편집하면 검사가 다시 돈다.
-- **같은 PR에 이미지 더하기:** PR 브랜치의 Code 화면에서 *Add file → Upload files*로 올리면 한 PR에 함께 들어간다.
-- **아직 채울 곳:** 편집 패널의 "아직 채울 곳 N건"에서 `[...]` 자리표시와 양식 기본 문구가 남은 파일로 바로 간다. 비공개 링크 모드에서는 경고만, 정식 공개(`UNLISTED = false`) 뒤에는 검사 실패로 막는다.
+- **미리보기:** PR에 Cloudflare가 남기는 미리보기 주소(본인만 열림)에서는 초안도 "초안 (비공개)" 배지와 함께 보인다.
+- **검사가 실패하면:** PR의 검사 요약에 한국어로 고칠 곳이 표로 나온다. 편집 화면에서 같은 글을 고쳐 다시 저장하면 같은 PR에 더해지고 검사가 다시 돈다.
+- **게시가 안 되면:** 다른 수정이 먼저 게시돼 브랜치가 뒤처진 경우다. PR 화면에서 *Update branch*를 누른 뒤 다시 게시한다.
+- **주소 이름(slug):** 새 글을 만들 때 영문으로 정한다(`/projects/<slug>/`). 만든 뒤에 바꾸면 검사가 막는다.
+- **파일 이름:** 올린 파일 이름의 한글·띄어쓰기·특수문자는 자동으로 빠진다. 이름이 전부 한글이면 비어 버리니 영문 이름으로 바꿔 올린다. 이미지는 1MB 이하, PDF는 15MB 이하.
+- **아직 채울 곳:** 패널의 "아직 채울 곳 N건"에서 `[...]` 자리표시가 남은 글로 바로 간다. 비공개 링크 모드에서는 경고만, 정식 공개 뒤에는 검사 실패로 막는다.
+- 편집 화면 설정은 `public/admin/config.yml`. 글 양식(`src/content.config.ts`)을 바꾸면 함께 바꾼다.
 
-- 버튼은 GitHub 화면을 열 뿐이고, 실제 수정 권한은 GitHub 로그인으로 확인된다.
-- 새 프로젝트는 `draft: true`와 임시 대표 이미지로 시작해 바로 검사를 통과한다. "이미지 올리기"로 `cover.png`를 올리고 `cover` 줄과 `draft`를 바꾼다.
-- 주소에는 파일 이름의 날짜가 빠진다: `2026-11-26-ggc.md` → `/projects/ggc/`. 같은 종류 안에서 slug가 겹치면 검사가 막는다.
-- 이미지는 1MB 이하, 영문 파일 이름. 크면 squoosh.app 등으로 줄인다.
-- 저장소 주소와 양식은 `src/lib/edit.ts`에 있다.
+### 처음 한 번: GitHub 로그인 연결
+
+편집 화면의 로그인은 GitHub OAuth App과 Cloudflare Pages Functions(`functions/api/`)로 동작한다.
+
+1. GitHub → Settings → Developer settings → OAuth Apps → *New OAuth App*
+   - Homepage URL: `https://worklog-4ce.pages.dev`
+   - Authorization callback URL: `https://worklog-4ce.pages.dev/api/callback`
+   - 만든 뒤 *Generate a new client secret*
+2. Cloudflare → Workers & Pages → `worklog` → Settings → Variables and Secrets (Production)
+   - `GITHUB_CLIENT_ID` (일반 값), `GITHUB_CLIENT_SECRET` (*Encrypt*/Secret)
+3. Deployments에서 최신 배포를 *Retry deployment* (환경 변수는 새 배포부터 적용)
+
+예비용으로 GitHub 웹 편집기도 그대로 쓸 수 있다(파일 → 연필 아이콘, 저장하면 PR).
 
 ## 명령
 
@@ -72,7 +83,8 @@ src/
   styles/global.css        디자인 토큰과 전체 스타일 (AstroPaper 기반, THIRD_PARTY_LICENSES.md)
   lib/                     getPublished(draft 제외·날짜 정렬), entryUrl, 태그 수집
   plugins/                 rehype: 외부 링크에 rel="nofollow noopener noreferrer"
-  site.ts                  이름·역량 3줄·이메일·메뉴  ← 공개 전에 직접 채우기
+  site.ts                  메뉴, site.json 읽기
+  data/site.json           이름·역량 3줄·이메일·이력서  ← 편집 화면 "사이트 설정"
 scripts/
   check.mjs                검사 스크립트
   forbidden.txt            신문 금지어 목록 (한 줄에 하나)
@@ -179,7 +191,7 @@ Pages 대신 Workers로 옮길 수도 있지만, 미리보기 보호 설정이 �
 
 ## 공개 전 직접 확인할 것
 
-- `src/site.ts`의 이름·역량 3줄·이메일
+- `src/data/site.json`의 이름·역량 3줄·이메일 (편집 화면 "사이트 설정")
 - GGC 팀원·강사의 공개 동의, 학원 과제 공개 가능 여부
 - 기획서·이력서 PDF는 메타데이터(작성자·경로)를 지운 사본만 `public/files/`에 둔다. GGC 기획서 5종은 메타데이터를 지운 사본이다
 - 예시 글의 `[...]` 자리표시가 남아 있지 않은지

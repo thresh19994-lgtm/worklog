@@ -1,5 +1,6 @@
 ---
 title: "작업 기록 사이트 뼈대 만들기"
+slug: "site-setup"
 date: "2026-11-26"
 tags: ["사이트"]
 summary: "Astro 6 Content Layer API로 포트폴리오 겸 작업 기록 사이트의 뼈대를 만들었다."

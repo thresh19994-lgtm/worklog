@@ -1,5 +1,6 @@
 ---
 title: "[예시] 핵심 루프 결정"
+slug: "core-loop-example"
 date: "2026-11-26"
 tags: ["카드 게임"]
 summary: "기획 결정 로그 형식 예시"

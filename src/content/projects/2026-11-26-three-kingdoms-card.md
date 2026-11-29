@@ -1,5 +1,6 @@
 ---
 title: "삼국지 카드 게임"
+slug: "three-kingdoms-card"
 date: "2026-11-26"
 tags: ["개인 기획", "카드 게임"]
 summary: "[진행 중인 개인 기획 한 줄 요약]"

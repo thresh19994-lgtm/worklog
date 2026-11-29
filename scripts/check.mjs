@@ -92,8 +92,8 @@ function checkContent() {
 
     // 이미지: 영문 파일명, 1MB 이하
     if (IMAGE_EXT.has(ext) || /\.(jpe?g|png|webp|gif|avif|svg)$/i.test(base)) {
-      if (!/^[a-z0-9][a-z0-9-_.]*$/.test(base))
-        fail(file, '이미지 파일명', `"${base}" — 영문 소문자·숫자·하이픈(-)·밑줄(_)만 씁니다. ${RENAME_HINT}`);
+      if (!/^[A-Za-z0-9][A-Za-z0-9-_.]*$/.test(base))
+        fail(file, '이미지 파일명', `"${base}" — 영문·숫자·하이픈(-)·밑줄(_)만 씁니다. ${RENAME_HINT}`);
       const size = statSync(file).size;
       if (size > MAX_IMAGE_BYTES)
         fail(file, '이미지 크기', `${(size / 1024 / 1024).toFixed(2)}MB — 1MB 이하여야 합니다. ${SHRINK_HINT}`);
@@ -125,6 +125,15 @@ function checkContent() {
     }
 
     const text = readFileSync(file, 'utf8');
+
+    // 사이트 편집 화면이 적는 slug는 파일 이름의 slug와 같아야 한다 (기획 결정이 이 값으로 프로젝트를 찾는다)
+    const head = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? '';
+    const slugLine = /^slug:\s*["']?([^"'\r\n]*?)["']?\s*$/m.exec(head);
+    if (slugLine && !FILENAME_EXEMPT.has(collection)) {
+      const fileSlug = base.replace(/\.mdx?$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+      if (slugLine[1] !== fileSlug)
+        fail(file, 'slug', `slug "${slugLine[1]}"가 파일 이름의 "${fileSlug}"와 다릅니다. 이미 만든 글의 주소 이름은 바꿀 수 없으니 원래 값으로 되돌리세요`, lineOf(text, text.indexOf(slugLine[0])));
+    }
 
     for (const { re, rule, detail } of DANGEROUS) {
       const match = re.exec(text);
@@ -170,16 +179,16 @@ function checkPublicFiles() {
   if (!existsSync(dir)) return;
   for (const file of walk(dir)) {
     const base = path.basename(file);
-    if (!/^[a-z0-9][a-z0-9-_.]*$/.test(base)) fail(file, '파일 이름', `"${base}" — 영문 소문자·숫자·하이픈만 씁니다. ${RENAME_HINT}`);
+    if (!/^[A-Za-z0-9][A-Za-z0-9-_.]*$/.test(base)) fail(file, '파일 이름', `"${base}" — 영문·숫자·하이픈(-)·밑줄(_)만 씁니다. ${RENAME_HINT}`);
     const size = statSync(file).size;
     if (size > MAX_FILE_BYTES) fail(file, '파일 크기', `${(size / 1024 / 1024).toFixed(1)}MB — 15MB 이하로 줄이세요`);
   }
 }
 
 function checkSiteLinks() {
-  const file = path.join(ROOT, 'src', 'site.ts');
+  const file = path.join(ROOT, 'src', 'data', 'site.json');
   const text = readFileSync(file, 'utf8');
-  for (const m of text.matchAll(/(resume|github):\s*'(\/[^']+)'/g)) {
+  for (const m of text.matchAll(/"(resume|github)":\s*"(\/[^"]+)"/g)) {
     if (!existsSync(path.join(PUBLIC, decodeURI(m[2]))))
       fail(file, '깨진 링크', `${m[1]}: ${m[2]} 파일이 없습니다. "PDF·파일 올리기"로 public${m[2]}에 올리세요`, lineOf(text, m.index));
   }

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>사이트 편집</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <!-- 사이트 편집 화면 (Decap CMS). 설정은 같은 폴더의 config.yml. -->
+    <script src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"></script>
+    <script>
+      // 미리보기 창에 사이트와 같은 본문 글꼴을 쓴다
+      CMS.registerPreviewStyle('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+      CMS.registerPreviewStyle('body{font-family:Pretendard,system-ui,sans-serif;line-height:1.7;max-width:46rem;margin:1.5rem auto;padding:0 1rem}img{max-width:100%}');
+    </script>
+  </body>
+</html>
