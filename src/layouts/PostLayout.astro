@@ -3,6 +3,7 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import PostMeta from '../components/PostMeta.astro';
 import Icon from '../components/Icon.astro';
+import type { EditTarget } from '../components/EditBar.astro';
 
 interface Props {
   title: string;
@@ -15,6 +16,7 @@ interface Props {
   /** render(entry)가 돌려준 제목 목록. 본문 밖에서 만든 제목(예: 프로젝트 블록)은 extraHeadings로 넘긴다. */
   headings?: MarkdownHeading[];
   extraHeadings?: { slug: string; text: string; depth?: number }[];
+  edit?: EditTarget;
 }
 
 const {
@@ -27,6 +29,7 @@ const {
   news = false,
   headings = [],
   extraHeadings = [],
+  edit,
 } = Astro.props;
 
 // 목차: h2·h3가 3개 이상일 때만 보인다
@@ -37,7 +40,7 @@ const toc = [
 const showToc = toc.length >= 3;
 ---
 
-<BaseLayout title={title} description={summary} noindex={news}>
+<BaseLayout title={title} description={summary} noindex={news} edit={edit}>
   <article data-pagefind-body={news ? undefined : ''}>
     {
       section && (

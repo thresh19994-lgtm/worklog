@@ -9,7 +9,7 @@ if (!page) throw new Error('src/content/pages/about.md가 없습니다');
 const { Content } = await render(page);
 ---
 
-<BaseLayout title={page.data.title} description={page.data.summary}>
+<BaseLayout title={page.data.title} description={page.data.summary} edit={{ source: 'src/content/pages/about.md' }}>
   <article data-pagefind-body>
     <h1>{page.data.title}</h1>
     <PostMeta date={page.data.updated} ai_assist={page.data.ai_assist} />
