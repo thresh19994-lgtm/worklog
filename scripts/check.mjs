@@ -23,7 +23,7 @@ const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.avif', '.
 const MAX_IMAGE_BYTES = 1024 * 1024;
 const MAX_FILE_BYTES = 15 * 1024 * 1024;
 const SHRINK_HINT = 'squoosh.app 등에서 WebP 또는 JPG(품질 80, 가로 1600px 이하)로 줄여 다시 올리세요';
-const RENAME_HINT = '올리기 전에 컴퓨터에서 이름을 바꾸세요 (예: cover.png, shot-1.jpg)';
+const RENAME_HINT = '한글·띄어쓰기·&·괄호는 쓸 수 없습니다. 컴퓨터에서 이름을 바꿔 다시 올리세요 (예: cover.png, ggc-main-design.pdf)';
 
 /** @type {{ file: string, line?: number, rule: string, detail: string }[]} */
 const errors = [];

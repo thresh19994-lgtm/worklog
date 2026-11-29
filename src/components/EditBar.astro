@@ -71,6 +71,10 @@ const newDefault = target.decisionProject ? 'decisions' : (target.newDefault ?? 
           <a class="btn ghost" href={editUrl('src/site.ts')} target="_blank" rel="noopener">이름·역량·이메일</a>
         )}
       </div>
+      <p class="edit-goal">
+        올리기 전에 파일 이름을 <strong>영문 소문자·숫자·하이픈</strong>으로 바꾸세요 (예: <code>ggc-main-design.pdf</code>).
+        한글·띄어쓰기·&amp;가 들어가면 검사에서 막힙니다. PDF는 15MB 이하, 올린 뒤 "이 페이지 편집"에서 링크를 추가합니다.
+      </p>
 
       <p class="edit-goal" id="edit-goal" data-dates={JSON.stringify(ownDates)}></p>
 
